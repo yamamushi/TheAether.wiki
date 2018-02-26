@@ -6,7 +6,27 @@ The `events` command is used for managing events (adding, removing, modifying, e
 
 `~command enable events`
 
-[TOC]
+Table of Contents
+=================
+
+   * [Events](#events)
+      * [Fields](#fields)
+      * [Event Types](#event-types)
+         * [Message Events](#message-events)
+            * [ReadMessage](#readmessage)
+            * [TimedMessage](#timedmessage)
+         * [User Attribute Check Events](#user-attribute-check-events)
+            * [SkillCheck](#skillcheck)
+            * [HeightCheck](#heightcheck)
+            * [WeightCheck](#weightcheck)
+            * [AbilityCheck](#abilitycheck)
+            * [ReputationCheck](#reputationcheck)
+         * [User Interaction Events](#user-interaction-events)
+            * [FromWallet](#fromwallet)
+            * [ToWallet](#towallet)
+            * [FromItem](#fromitem)
+            * [ToItem](#toitem)
+            * [RewardExperience](#rewardexperience)
 
 ## Fields
 
