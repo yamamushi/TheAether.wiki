@@ -52,7 +52,7 @@ If set to _false_ all users will trigger event.
 
 If set to _true_, the event will not execute if it was not registered for the user first. (See the scripting section of the documentation for further information)
 
-**Note: **If an event is *not* attachable, all user calls to it will increment the cycle count (described below).
+**Note:** If an event is *not* attachable, all user calls to it will increment the cycle count (described below).
 
 
 
