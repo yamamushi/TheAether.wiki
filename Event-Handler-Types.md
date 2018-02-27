@@ -71,6 +71,8 @@ _string array_
 
 As described in the following section, each type of event has varying data fields that are applicable to them. 
 
+[Go to top of page](#events)
+
 
 
 ## Event Types
@@ -115,6 +117,7 @@ In the following example, the trigger keyword is "hello", to which a response of
 }
 ```
 
+[Go to top of page](#events)
 
 
 #### TimedMessage
@@ -153,6 +156,8 @@ In the following example, the event will be triggered by the keyword "hello", af
   ]
 }
 ```
+
+[Go to top of page](#events)
 
 
 #### ReadMessageChoice
@@ -204,6 +209,8 @@ In the following example, the keywords "hello" and "goodbye" will be responded t
 }
 ```
 
+[Go to top of page](#events)
+
 
 #### MessageChoiceTriggerEvent
 
@@ -251,6 +258,8 @@ In the following example, the keywords "sword" and "dagger" will trigger eventID
   ]
 }
 ```
+
+[Go to top of page](#events)
 
 
 
