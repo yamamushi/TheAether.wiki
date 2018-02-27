@@ -226,3 +226,11 @@ In the following example, the keywords "hello" and "goodbye" will respond with "
 #### ToItem
 
 #### RewardExperience
+
+### Control Flow Events
+
+#### TriggerEvent
+
+#### TimedTriggerEvent
+
+#### ChoiceTriggerEvent
