@@ -10,11 +10,13 @@ Table of Contents
 =================
 
    * [Events](#events)
+   * [Table of Contents](#table-of-contents)
       * [Fields](#fields)
       * [Event Types](#event-types)
          * [Message Events](#message-events)
             * [ReadMessage](#readmessage)
             * [TimedMessage](#timedmessage)
+            * [ReadMessageChoice](#readmessagechoice)
          * [User Attribute Check Events](#user-attribute-check-events)
             * [SkillCheck](#skillcheck)
             * [HeightCheck](#heightcheck)
@@ -27,6 +29,10 @@ Table of Contents
             * [FromItem](#fromitem)
             * [ToItem](#toitem)
             * [RewardExperience](#rewardexperience)
+         * [Control Flow Events](#control-flow-events)
+            * [TriggerEvent](#triggerevent)
+            * [TimedTriggerEvent](#timedtriggerevent)
+            * [ChoiceTriggerEvent](#choicetriggerevent)
 
 ## Fields
 
