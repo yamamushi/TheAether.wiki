@@ -10,13 +10,11 @@ Table of Contents
 =================
 
    * [Events](#events)
-   * [Table of Contents](#table-of-contents)
       * [Fields](#fields)
       * [Event Types](#event-types)
          * [Message Events](#message-events)
             * [ReadMessage](#readmessage)
             * [TimedMessage](#timedmessage)
-            * [ReadMessageChoice](#readmessagechoice)
          * [User Attribute Check Events](#user-attribute-check-events)
             * [SkillCheck](#skillcheck)
             * [HeightCheck](#heightcheck)
@@ -29,10 +27,6 @@ Table of Contents
             * [FromItem](#fromitem)
             * [ToItem](#toitem)
             * [RewardExperience](#rewardexperience)
-         * [Control Flow Events](#control-flow-events)
-            * [TriggerEvent](#triggerevent)
-            * [TimedTriggerEvent](#timedtriggerevent)
-            * [ChoiceTriggerEvent](#choicetriggerevent)
 
 ## Fields
 
@@ -163,8 +157,9 @@ In the following example, the event will be triggered by the keyword "hello", af
 
 #### ReadMessageChoice
 
-The ReadMessageChoice event will respond to a user with a message depending what the defined keyword is keyed to in the data array.
+The ReadMessageChoice event will respond to a user with a message that corresponds to what the defined keyword is keyed to in the data array.
 
+**Note:** This will only trigger on the **first** keyword match in a message.
 
 **TypeFlags**
 
@@ -185,11 +180,11 @@ The ReadMessageChoice event will respond to a user with a message depending what
 | 2 | Formatted message to send when keyword 2 is found |
 | ... | Up to ten responses may be defined |
 
-**Note**: The number of keywords **must** match the number of responses defined. Or the event will not be registered and will return an error. 
+**Note:** The number of keywords **must** match the number of responses defined. Or the event will not be registered and will return an error. 
 
 **Example Event Definition**:
 
-In the following example, the keywords "hello" and "goodbye" will respond with "Hello @username!" and "Goodbye @username!" respectively:
+In the following example, the keywords "hello" and "goodbye" will be responded to with "Hello @username!" and "Goodbye @username!" respectively:
 
 ```json
 {
