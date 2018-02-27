@@ -10,11 +10,14 @@ Table of Contents
 =================
 
    * [Events](#events)
+   * [Table of Contents](#table-of-contents)
       * [Fields](#fields)
       * [Event Types](#event-types)
          * [Message Events](#message-events)
             * [ReadMessage](#readmessage)
             * [TimedMessage](#timedmessage)
+            * [ReadMessageChoice](#readmessagechoice)
+            * [MessageChoiceTriggerEvent](#messagechoicetriggerevent)
          * [User Attribute Check Events](#user-attribute-check-events)
             * [SkillCheck](#skillcheck)
             * [HeightCheck](#heightcheck)
@@ -27,6 +30,9 @@ Table of Contents
             * [FromItem](#fromitem)
             * [ToItem](#toitem)
             * [RewardExperience](#rewardexperience)
+         * [Control Flow Events](#control-flow-events)
+            * [TriggerEvent](#triggerevent)
+            * [TimedTriggerEvent](#timedtriggerevent)
 
 ## Fields
 
@@ -265,31 +271,450 @@ In the following example, the keywords "sword" and "dagger" will trigger eventID
 
 ### User Attribute Check Events
 
+
 #### SkillCheck
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "SkillCheck",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
 
 #### HeightCheck
 
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "HeightCheck",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
+
 #### WeightCheck
+
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "WeightCheck",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
 
 #### AbilityCheck
 
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "AbilityCheck",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
+
 #### ReputationCheck
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "ReputationCheck",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
 
 ### User Interaction Events
 
 #### FromWallet
 
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "FromWallet",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
+
 #### ToWallet
+
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "ToWallet",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
 
 #### FromItem
 
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "FromItem",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
+
 #### ToItem
 
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "ToItem",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
+
 #### RewardExperience
+
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "RewardExperience",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
 
 ### Control Flow Events
 
 #### TriggerEvent
 
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "TriggerEvent",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
+
 #### TimedTriggerEvent
+
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  ... |
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ... |
+
+**Example Event Definition**:
+
+In the following example...
+
+```json
+{
+  "type": "TimedTriggerEvent",
+  "TypeFlags": [
+    "nil"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "nil"
+  ]
+}
+```
+
+[Go to top of page](#events)
+
 
