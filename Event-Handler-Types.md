@@ -173,6 +173,8 @@ The ReadMessageChoice event will respond to a user with a message that correspon
 
 **Data**
 
+**Note:** The number of keywords **must** match the number of responses defined. Or the event will not be registered and will return an error.
+
 | Data Field # | Description |
 |-----------|-------------|
 | 0 | Formatted message to send when keyword 0 is found |
@@ -180,7 +182,6 @@ The ReadMessageChoice event will respond to a user with a message that correspon
 | 2 | Formatted message to send when keyword 2 is found |
 | ... | Up to ten responses may be defined |
 
-**Note:** The number of keywords **must** match the number of responses defined. Or the event will not be registered and will return an error. 
 
 **Example Event Definition**:
 
@@ -202,6 +203,55 @@ In the following example, the keywords "hello" and "goodbye" will be responded t
   ]
 }
 ```
+
+
+#### MessageChoiceTriggerEvent
+
+The MessageChoiceTriggerEvent event will trigger a keyed event when the corresponding keyword is found in a message.
+
+**Note:** This will only trigger on the **first** keyword match in a message.
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  Keyword to trigger on |
+| 1 |  Second keyword to trigger on |
+| 2 |  Third keyword to trigger on |
+| ... |  Up to ten choices may be defined |
+
+**Data**
+
+It is not necessary to define an eventID, but the data array length **must** match the length of the TypeFlags array. If you do not have an event yet defined to trigger, a value of "nil" can be used and updated later. If a value other than _nil_ is defined, a check will be performed to ensure that the ID is valid. 
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ID of event to trigger (or nil) |
+| 1 | ID of event to trigger (or nil) |
+| 2 | ID of event to trigger (or nil) |
+| ... | Up to ten events may be defined |
+
+**Example Event Definition**:
+
+In the following example, the keywords "sword" and "dagger" will trigger eventID "d590cbc5" and "nil" respectively:
+
+```json
+{
+  "type": "MessageChoiceTriggerEvent",
+  "TypeFlags": [
+    "sword",
+    "dagger"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "d590cbc5",
+    "nil"
+  ]
+}
+```
+
 
 
 ### User Attribute Check Events
@@ -234,4 +284,3 @@ In the following example, the keywords "hello" and "goodbye" will be responded t
 
 #### TimedTriggerEvent
 
-#### ChoiceTriggerEvent
