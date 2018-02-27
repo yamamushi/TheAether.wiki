@@ -79,6 +79,8 @@ As described in the following section, each type of event has varying data field
 
 #### ReadMessage
 
+A ReadMessage event will send an automatic instant response to the user when the defined keyword is found in a message.
+
 **TypeFlags**
 
 | TypeFlag Field # | Description |
@@ -98,7 +100,8 @@ As described in the following section, each type of event has varying data field
 
 In the following example, the trigger keyword is "hello", to which a response of "Hello @username!" will be sent. It is configured to start at boot, and to cycle indefinitely:
 
-`{
+```json
+{
   "type": "ReadMessage",
   "TypeFlags": [
     "hello"
@@ -109,11 +112,14 @@ In the following example, the trigger keyword is "hello", to which a response of
   "data": [
     "Hello _user_!"
   ]
-}`
+}
+```
 
 
 
 #### TimedMessage
+
+A TimedMessage event will respond to a user after the configured timeout when the defined keyword is defined in a message.
 
 **TypeFlags**
 
@@ -132,7 +138,8 @@ In the following example, the trigger keyword is "hello", to which a response of
 
 In the following example, the event will be triggered by the keyword "hello", after which there will be a sleep period of 30 seconds. Finally, a response of "Hello @username!" will be sent. It is configured to start at boot, and to cycle indefinitely:
 
-`{
+```json
+{
   "type": "TimedMessage",
   "TypeFlags": [
     "hello",
@@ -144,7 +151,56 @@ In the following example, the event will be triggered by the keyword "hello", af
   "data": [
     "Hello _user_!"
   ]
-}`
+}
+```
+
+
+#### ReadMessageChoice
+
+The ReadMessageChoice event will respond to a user with a message depending what the defined keyword is keyed to in the data array.
+
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  Keyword to trigger on |
+| 1 |  Second keyword to trigger on |
+| 2 |  Third keyword to trigger on |
+| ... |  Up to ten choices may be defined |
+
+
+**Data**
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | Formatted message to send when keyword 0 is found |
+| 1 | Formatted message to send when keyword 1 is found |
+| 2 | Formatted message to send when keyword 2 is found |
+| ... | Up to ten responses may be defined |
+
+**Note**: The number of keywords **must** match the number of responses defined. Or the event will not be registered and will return an error. 
+
+**Example Event Definition**:
+
+In the following example, the keywords "hello" and "goodbye" will respond with "Hello @username!" and "Goodbye @username!" respectively:
+
+```json
+{
+  "type": "ReadMessageChoice",
+  "TypeFlags": [
+    "hello",
+    "bye"
+  ],
+  "attachable": false,
+  "loadonboot": true,
+  "cycles": 0,
+  "data": [
+    "Hello _user_!",
+    "Goodbye _user_!"
+  ]
+}
+```
 
 
 ### User Attribute Check Events
