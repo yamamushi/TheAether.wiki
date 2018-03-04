@@ -1,3 +1,4 @@
+
 Table of Contents
 =================
 
@@ -36,6 +37,7 @@ Table of Contents
             * [TriggerFailureSendError](#triggerfailuresenderror)
             * [MessageChoiceDefault](#messagechoicedefault)
             * [MessageChoiceDefaultEvent](#messagechoicedefaultevent)
+            * [RollDiceSum](#rolldicesum)
 
 # Events
 
@@ -102,20 +104,6 @@ _bool_
 
 Whether or not to send a return message as a private message rather than a public one.
 
-**Watchable**
-
-_bool_
-
-Whether or not this event, when triggered, should be put into the watch queue or whether it should be triggered using the passthrough data from an event before it.
-
-i.e. If an event is triggered that is supposed to perform a skill check, that should not be a watchable event as we want it to execute immediately rather than wait for user input to proceed.
-
-**Cycles**
-
-_int_
-
-Number of Runs. A setting of 0 is for infinite/indefinite runs (when you want to attach an event to an NPC, for example, as a general greeting).
-
 **Data**
 
 _string array_
@@ -162,8 +150,6 @@ In the following example, the trigger keyword is "hello", to which a response of
     "hello"
   ],
   "privateresponse": false,
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "Hello _user_!"
   ]
@@ -204,8 +190,6 @@ In the following example, the event will be triggered by the keyword "hello", af
     "30"
   ],
   "privateresponse": false,
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "Hello _user_!"
   ]
@@ -257,8 +241,6 @@ In the following example, the keywords "hello" and "goodbye" will be responded t
     "bye"
   ],
   "privateresponse": false,
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "Hello _user_!",
     "Goodbye _user_!"
@@ -309,8 +291,6 @@ In the following example, the keywords "sword" and "dagger" will trigger eventID
     "dagger"
   ],
   "privateresponse": false,
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "d590cbc5",
     "nil"
@@ -351,8 +331,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -387,8 +365,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -423,8 +399,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -459,8 +433,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -494,8 +466,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -532,8 +502,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -568,8 +536,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -604,8 +570,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -640,8 +604,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -678,8 +640,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -718,8 +678,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "loadonboot": true,
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -756,7 +714,6 @@ In the following example...
   "TypeFlags": [
     "nil"
   ],
-  "cycles": 0,
   "data": [
     "nil"
   ]
@@ -791,7 +748,6 @@ In the following example...
   "Name":"ExampleSendMessage",
   "Description":"An example event",
   "type": "SendMessage",
-  "cycles": 0,
   "data": [
     "Hello _user_!"
   ]
@@ -825,7 +781,6 @@ In the following example, the event will wait for 5 seconds before sending `Hell
   "Name":"ExampleTimedSendMessage",
   "Description":"An example event",
   "type": "TimedSendMessage",
-  "cycles": 0,
   "TypeFlags": [
     "5"
   ],
@@ -862,7 +817,6 @@ In the following example, the event will search for the word `hello` in the firs
   "Name":"ExampleReadMessageTriggerSuccessFail",
   "Description":"An example event",
   "type": "ReadMessageTriggerSuccessFail",
-  "cycles": 0,
   "TypeFlags": [
     "hello"
   ]
@@ -1098,6 +1052,47 @@ In the following example, the event will send `Hello @user!` and trigger the eve
     "5dd4d56f"
   ],
   "defaultdata":"lkj4ual"
+}
+```
+
+[Go to top of page](#table-of-contents)
+
+#### RollDiceSum
+
+The RollDiceSum event will roll n-dice with x-faces and return the sum of the rolls to the eventmessages record for the event stream. You may need to retrieve this value from an event later.
+
+**TypeFlags**
+
+| TypeFlag Field # | Description |
+|-----------|-------------|
+| 0 |  Number of die faces (minium 2) |
+| 1 |  Number of dice to roll (minimum 1) |
+
+**Data**
+
+You must have either a valid event ID or nil entered into the first element of the data array. After the die roll is completed the event here will be triggered.
+
+| Data Field # | Description |
+|-----------|-------------|
+| 0 | ID of next event to trigger (or nil) |
+
+
+**Example Event Definition**:
+
+In the following example, one six-sided die will be rolled and the sum added to the eventmessages record for the event chain for later processing. After the die is rolled, the event `5dd4d56f` will be triggered.
+
+```json
+{
+  "Name":"ExampleRollDiceSum",
+  "Description":"An example event",
+  "type": "RollDiceSum",
+  "TypeFlags": [
+    "6",
+    "1"
+  ],
+  "data": [
+    "5dd4d56f"
+  ]
 }
 ```
 
